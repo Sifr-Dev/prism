@@ -1,4 +1,5 @@
 // prism prototype entry point (the workspace).
+// prototype entry point for prism
 mod words;
 
 fn greet(name: &str) -> String {
