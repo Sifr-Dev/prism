@@ -1,0 +1,21 @@
+# Prism — Proprietary License
+
+Copyright (c) 2026 Prism Contributors
+
+All rights reserved.
+
+This software and associated documentation files (the "Software") are proprietary
+and confidential. Unauthorized copying, distribution, modification, or use of
+this Software, via any medium, is strictly prohibited.
+
+The Software is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose and noninfringement. In no event shall the
+authors or copyright holders be liable for any claim, damages or other
+liability, whether in an action of contract, tort or otherwise, arising from,
+out of or in connection with the Software or the use or other dealings in the
+Software.
+
+**Note:** This repository is the proprietary counterpart to UBL (MIT open-source
+at https://github.com/your-org/ubl). Prism depends on UBL's Build Graph Server
+Protocol but contains no UBL code.

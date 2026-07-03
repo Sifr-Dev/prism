@@ -1,0 +1,13 @@
+/target/
+**/*.rs.bk
+**/*.tsbuildinfo
+node_modules/
+dist/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.env
+.env.local
