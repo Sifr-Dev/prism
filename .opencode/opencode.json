@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+
+  "skills": {
+    "paths": [".opencode/skills"]
+  },
+
+  "agent": {
+    "build": {
+      "mode": "primary",
+      "permission": {
+        "bash": {
+          "cargo clippy *": "allow",
+          "cargo fmt *": "allow",
+          "cargo test *": "allow",
+          "cargo build *": "allow",
+          "cargo check *": "allow",
+          "npm run *": "allow",
+          "npx *": "allow"
+        }
+      }
+    },
+    "quality-reviewer": {
+      "description": "Reviews every code change for zero-compromise violations.",
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": "ask"
+      }
+    }
+  },
+
+  "command": {
+    "build-safe": {
+      "description": "Build with zero-compromise enforcement.",
+      "agent": "build",
+      "template": "Run the following safety checks for the Prism project at /home/mohamed/programming/prism before any build:\n1. Check for unwrap() in Rust code: grep -rn 'unwrap()' /home/mohamed/programming/prism/*/src/ --include='*.rs' 2>/dev/null | grep -v '/tests/'\n2. Check for // @ts-ignore in TypeScript code: grep -rn '@ts-ignore\\|@ts-nocheck' /home/mohamed/programming/prism/*/src/ --include='*.ts' 2>/dev/null\n3. Run: cargo clippy --all-targets -D warnings (if Rust project)\n4. Only if all checks pass, run the build."
+    }
+  },
+
+  "permission": {
+    "edit": {
+      "**/src/**/*.rs": "allow",
+      "**/src/**/*.ts": "allow",
+      "**/src/**/*.tsx": "allow"
+    },
+    "bash": {
+      "rm -rf *": "deny",
+      "rm -rf /*": "deny",
+      "git push --force*": "deny",
+      "git commit --no-verify*": "deny",
+      "git commit -n*": "deny",
+      "*": "ask"
+    },
+    "external_directory": {
+      "/home/mohamed/programming/prism/**": "allow",
+      "/tmp/**": "allow",
+      "*": "ask"
+    }
+  }
+}
