@@ -1,5 +1,1 @@
-//! Prism Analyzer — Cross-language semantic analysis using tree-sitter.
-
-pub mod index;
-pub mod ffi;
-pub mod symbol;
+//! Phase 0 scaffold for prism-analyzer.
